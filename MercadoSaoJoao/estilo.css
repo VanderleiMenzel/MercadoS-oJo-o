@@ -1,0 +1,445 @@
+@import url('https://googleapis.com');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    padding-bottom: 100px;
+}
+
+/* Topo Azul Escuro */
+.topo-azul {
+    background-color: #0b1d3a;
+    padding: 20px 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topo-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Letra vermelha sublinhada por branco */
+.logo-mercado {
+    color: #ef233c;
+    font-size: 1.65rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    border-bottom: 3px solid #ffffff;
+    padding-bottom: 3px;
+    white-space: nowrap;
+}
+
+/* Barra de pesquisa padrão estilo Google */
+.barra-google-box {
+    flex: 1;
+    max-width: 540px;
+    min-width: 260px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.barra-google-box svg {
+    position: absolute;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    color: #6b7280;
+    pointer-events: none;
+}
+
+.barra-google-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 20px 0 44px;
+    border-radius: 50px;
+    border: 1px solid #dfe1e5;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #202124;
+    outline: none;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.18);
+    transition: box-shadow 0.2s;
+}
+
+.barra-google-input:focus {
+    box-shadow: 0 2px 10px rgba(32, 33, 36, 0.32);
+}
+
+.link-meus-pedidos {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 9px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.link-meus-pedidos:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Conteúdo Principal */
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.titulo-pagina {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: #0b1d3a;
+}
+
+/* Grid de Quadrados com Curva */
+.grid-itens {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.card-curvo {
+    background-color: #ffffff;
+    border-radius: 22px;
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-curvo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.item-nome {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.badge-tipo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge-kg {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.badge-un {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.item-detalhes {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+.item-preco {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0b1d3a;
+    margin-bottom: 18px;
+}
+
+.item-preco span {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+/* Preferência Hortifrúti quando for KG */
+.campo-horti {
+    margin-bottom: 12px;
+}
+
+.campo-horti label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 4px;
+}
+
+.campo-horti select {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background-color: #f9fafb;
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+/* Linha de Ação: Quantidade + Botão Vermelho lado a lado */
+.acao-compra-linha {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.box-quantidade {
+    display: flex;
+    flex-direction: column;
+    width: 96px;
+}
+
+.box-quantidade label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 3px;
+}
+
+.input-qtd {
+    width: 100%;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid #d1d5db;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827;
+    background-color: #f9fafb;
+    outline: none;
+}
+
+.input-qtd:focus {
+    border-color: #0b1d3a;
+    background-color: #ffffff;
+}
+
+.btn-carrinho-vermelho {
+    flex: 1;
+    height: 44px;
+    margin-top: 17px;
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-carrinho-vermelho:hover {
+    background-color: #b91c1c;
+}
+
+.btn-carrinho-vermelho:active {
+    transform: scale(0.98);
+}
+
+/* Barra Inferior Fixa com Botão Ir para o Pagamento */
+.barra-inferior-carrinho {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #0b1d3a;
+    color: #ffffff;
+    padding: 16px 24px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: 200;
+}
+
+.barra-inferior-carrinho.ativa {
+    transform: translateY(0);
+}
+
+.barra-inferior-conteudo {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.resumo-barra-texto {
+    font-size: 1rem;
+}
+
+.resumo-barra-texto strong {
+    font-size: 1.25rem;
+    color: #ffffff;
+}
+
+.btn-ir-pagamento {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+    transition: background-color 0.2s;
+}
+
+.btn-ir-pagamento:hover {
+    background-color: #b91c1c;
+}
+
+/* Tela de Pagamento */
+.grid-pagamento {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.painel-curvo {
+    background-color: #ffffff;
+    border-radius: 22px;
+    padding: 26px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.lista-resumo-pedido {
+    list-style: none;
+}
+
+.linha-item-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f3f4f6;
+    gap: 12px;
+}
+
+.linha-item-pedido:last-child {
+    border-bottom: none;
+}
+
+.opcoes-pagamento {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 18px 0 24px;
+}
+
+.opcao-radio-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.opcao-radio-card:has(input:checked) {
+    border-color: #0b1d3a;
+    background-color: #f0f4f8;
+}
+
+.opcao-radio-card input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #dc2626;
+}
+
+.totais-pagamento {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+    margin-bottom: 20px;
+}
+
+.linha-valor {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #4b5563;
+}
+
+.linha-valor.final {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #0b1d3a;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #d1d5db;
+}
+
+.btn-confirmar-compra {
+    width: 100%;
+    height: 50px;
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-confirmar-compra:hover {
+    background-color: #b91c1c;
+}
+
+@media (max-width: 820px) {
+    .grid-pagamento {
+        grid-template-columns: 1fr;
+    }
+    .topo-container {
+        justify-content: center;
+    }
+}
